@@ -1,0 +1,36 @@
+name: WhatsApp pipeline notifications
+description: Tell your team on WhatsApp how a workflow ended, through ArabyBot and the official WhatsApp Business API.
+author: ArabyBot
+branding:
+  icon: message-circle
+  color: green
+inputs:
+  key:
+    description: A send key, from Developer tools in the ArabyBot dashboard. Keep it in a secret.
+    required: true
+  to:
+    description: The phones to write to, with their country codes, separated by commas or lines
+    required: true
+  status:
+    description: Pass job.status here
+    default: ''
+  template:
+    description: The name of an approved WhatsApp template. Without one, a text goes out, which WhatsApp delivers only within 24 hours of the person's last message.
+    default: ''
+  language:
+    description: The template's language
+    default: en
+  variables:
+    description: The template's variables, one a line
+    default: |
+      {title}
+      {details}
+  text:
+    description: The text, when there is no template
+    default: ''
+  from:
+    description: The number to send from, when the key has more than one
+    default: ''
+runs:
+  using: docker
+  image: docker://ghcr.io/arabybot/ci-whatsapp:1

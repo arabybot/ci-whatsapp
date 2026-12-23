@@ -1,0 +1,43 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        go: ['1.21', stable]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: ${{ matrix.go }}
+          cache: false
+      - run: gofmt -l -d . && test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - run: go test -race ./...
+
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Install the Woodpecker CLI
+        run: |
+          gh release download --repo woodpecker-ci/woodpecker --pattern woodpecker-cli_linux_amd64.tar.gz --output - | sudo tar -xz -C /usr/local/bin woodpecker-cli
+          woodpecker-cli --version
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: tests/pipeline.sh

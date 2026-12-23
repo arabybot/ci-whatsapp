@@ -1,0 +1,7 @@
+steps:
+  - name: tell the team
+    image: ci-whatsapp:test
+    settings:
+      key: abk_test
+      to: [201001234567, 966501234567]
+      template: server_alert
