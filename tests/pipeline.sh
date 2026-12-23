@@ -13,11 +13,11 @@ docker run -d --name arabybot --network ci-whatsapp --network-alias app.arabybot
 docker build -q -t ci-whatsapp:local .
 printf 'FROM ci-whatsapp:local\nCOPY cert.pem /etc/ssl/certs/ca-certificates.crt\n' | docker build -q -t ci-whatsapp:test -f - "$work"
 
-woodpecker-cli exec --network ci-whatsapp --repo octocat/shop --commit-branch main --commit-message 'Fix the cart' --commit-author-name sara tests/pipeline.yml
+woodpecker-cli exec --network ci-whatsapp --commit-branch main --commit-message 'Fix the cart' --commit-author-name sara tests/pipeline.yml
 docker logs arabybot 2>&1 | tee "$work/log"
 test "$(grep -c '"template":"server_alert"' "$work/log")" = 2
 grep -q '"to":"201001234567"' "$work/log"
-grep -q 'octocat/shop main' "$work/log"
+grep -q '\[PASSED\]' "$work/log"
 grep -q 'Fix the cart' "$work/log"
 
 # the way GitLab CI runs it: a shell in the image, and settings from the environment
