@@ -104,6 +104,12 @@ In a container outside these systems, the settings are `ARABYBOT_KEY`, `ARABYBOT
 - **Phone numbers are shortened in the log**, so a public pipeline does not show them.
 - Long commit messages are cut, and the link stays whole.
 
+## Buildkite, Tekton and Argo
+
+- [whatsapp-notify-buildkite-plugin](https://github.com/arabybot/whatsapp-notify-buildkite-plugin): a line in any Buildkite step.
+- [tekton-whatsapp](https://github.com/arabybot/tekton-whatsapp): a Tekton task for the `finally` part of a pipeline.
+- [argo-whatsapp](https://github.com/arabybot/argo-whatsapp): an Argo Workflows template for the exit handler.
+
 ## From your own code
 
 The clients for [Go](https://github.com/arabybot/arabybot-go), [Node.js](https://www.npmjs.com/package/@arabybot/sdk), [Python](https://pypi.org/project/arabybot/) and [PHP](https://packagist.org/packages/arabybot/arabybot-php) send the same messages. The API is described at [arabybot.com/developers](https://arabybot.com/developers).
