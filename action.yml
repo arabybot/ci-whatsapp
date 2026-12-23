@@ -33,4 +33,4 @@ inputs:
     default: ''
 runs:
   using: docker
-  image: docker://ghcr.io/arabybot/ci-whatsapp:1
+  image: Dockerfile

@@ -1,0 +1,24 @@
+name: Action
+
+# Starts the published action the way a project does. The phone is a wrong one on purpose, so nothing is sent.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: arabybot/ci-whatsapp@v1
+        id: notify
+        continue-on-error: true
+        with:
+          key: abk_test
+          to: '123'
+          template: server_alert
+          status: ${{ job.status }}
+      - run: test "${{ steps.notify.outcome }}" = failure
