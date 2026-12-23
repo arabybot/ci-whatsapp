@@ -8,7 +8,7 @@ Tell your team on WhatsApp when a build or a deploy fails, or when it is done. O
 > **[FAILED] octocat/shop main**
 > Fix the cart (sara) https://ci.example.com/repos/1/pipeline/42
 
-Messages go out from your own business number, over the official WhatsApp Business API, through [ArabyBot](https://arabybot.com). You need an ArabyBot account with Developer tools, a WhatsApp number connected to it, and a send key from the dashboard. The key starts with `abk_`.
+Messages go out from your own business number, over the official WhatsApp Business API, through [ArabyBot](https://arabybot.com). You need an ArabyBot account with Developer tools, a WhatsApp number connected to it, and a send key from the dashboard. The key starts with `abk_`. [The integration's page](https://arabybot.com/integrations/github-actions?lang=en) walks through it, in Arabic, English and French.
 
 ## GitHub Actions
 

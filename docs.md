@@ -27,7 +27,8 @@ steps:
 ```
 
 You need an ArabyBot account with Developer tools and a WhatsApp number connected to it. The send key comes from
-**Developer tools** in the dashboard, and [the send API's page](https://arabybot.com/developers) shows how to make one.
+**Developer tools** in the dashboard. [The integration's page](https://arabybot.com/integrations/github-actions?lang=en)
+walks through it.
 
 ## The template
 
