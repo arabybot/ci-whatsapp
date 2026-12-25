@@ -28,7 +28,7 @@ Put it last in the job. With `if: always()` it tells about every run.
 
 ```yaml
   - name: tell the team
-    image: ghcr.io/arabybot/ci-whatsapp:1
+    image: arabybot/ci-whatsapp:1
     settings:
       key:
         from_secret: arabybot_key
@@ -46,7 +46,7 @@ Drone takes the same step, with `when: { status: [failure] }`.
 tell the team:
   stage: .post
   image:
-    name: ghcr.io/arabybot/ci-whatsapp:1
+    name: arabybot/ci-whatsapp:1
     entrypoint: ['']
   when: on_failure
   variables:

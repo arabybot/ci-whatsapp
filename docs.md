@@ -4,7 +4,7 @@ description: Tell your team on WhatsApp how a pipeline ended, over the official 
 author: ArabyBot
 tags: [notifications, chat, whatsapp]
 icon: https://arabybot.com/assets/img/play-icon-512.png
-containerImage: ghcr.io/arabybot/ci-whatsapp
+containerImage: arabybot/ci-whatsapp
 containerImageUrl: https://github.com/arabybot/ci-whatsapp/pkgs/container/ci-whatsapp
 url: https://github.com/arabybot/ci-whatsapp
 ---
@@ -16,7 +16,7 @@ Business Partner.
 ```yaml
 steps:
   - name: tell the team
-    image: ghcr.io/arabybot/ci-whatsapp:1
+    image: arabybot/ci-whatsapp:1
     settings:
       key:
         from_secret: arabybot_key
