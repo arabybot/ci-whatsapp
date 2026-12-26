@@ -3,9 +3,9 @@ name: WhatsApp Notify
 description: Tell your team on WhatsApp how a pipeline ended, over the official WhatsApp Business API.
 author: ArabyBot
 tags: [notifications, chat, whatsapp]
-icon: https://arabybot.com/assets/img/play-icon-512.png
+icon: https://arabybot.com/assets/img/app/app-icon-512.png
 containerImage: arabybot/ci-whatsapp
-containerImageUrl: https://github.com/arabybot/ci-whatsapp/pkgs/container/ci-whatsapp
+containerImageUrl: https://hub.docker.com/r/arabybot/ci-whatsapp
 url: https://github.com/arabybot/ci-whatsapp
 ---
 
